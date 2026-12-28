@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FevaWorks｜Digital Marketing 講座 Prompt 實戰指南</title>
+  <meta name="description" content="FevaWorks 主辦 Digital Marketing 與社交媒體營銷 AI 實戰講座網頁，提供一鍵複製實戰 Prompt 與講座 Demo 指南。2026年12月30日於香港生產力促進局（HKPC）舉行。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+    }
+    .prompt-pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: 'Inter', 'Noto Sans TC', system-ui, sans-serif;
+    }
+    .safe-zone-stripe {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(244, 63, 94, 0.14),
+        rgba(244, 63, 94, 0.14) 8px,
+        rgba(244, 63, 94, 0.04) 8px,
+        rgba(244, 63, 94, 0.04) 16px
+      );
+    }
+    .dark .safe-zone-stripe {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(251, 113, 133, 0.22),
+        rgba(251, 113, 133, 0.22) 8px,
+        rgba(251, 113, 133, 0.06) 8px,
+        rgba(251, 113, 133, 0.06) 16px
+      );
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-200 selection:bg-indigo-200 selection:text-indigo-900 dark:selection:bg-indigo-500/40 dark:selection:text-white">
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 group min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+        </div>
+        <div class="truncate">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white leading-tight truncate">
+            FevaWorks
+          </div>
+          <div class="text-xs font-medium text-indigo-600 dark:text-indigo-400 leading-tight truncate">
+            Digital Marketing 講座
+          </div>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <a href="#intro" class="hidden sm:inline-flex items-center px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-indigo-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-indigo-400 dark:hover:bg-slate-800/80 transition-colors">
+          講座引言
+        </a>
+        <a href="#demo-1" class="inline-flex items-center px-3 py-1.5 rounded-lg text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 dark:text-indigo-300 dark:bg-indigo-950/70 dark:hover:bg-indigo-900/60 transition-colors">
+          Demo 1
+        </a>
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="切換深淺色模式"
+          class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-medium transition-colors cursor-pointer"
+        >
+          <i id="themeIconSun" data-lucide="sun" class="w-4 h-4 hidden"></i>
+          <i id="themeIconMoon" data-lucide="moon" class="w-4 h-4"></i>
+          <span id="themeLabel" class="hidden sm:inline">深色</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10 sm:space-y-12">
+
+    <!-- Hero Banner -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-blue-600 to-sky-600 dark:from-indigo-900 dark:via-blue-900 dark:to-slate-900 text-white p-6 sm:p-10 shadow-lg">
+      <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-white/10 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-sky-300/15 blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-xs sm:text-sm font-semibold tracking-wide">
+          <i data-lucide="presentation" class="w-4 h-4"></i>
+          <span>FevaWorks Digital Marketing 講座實戰平台</span>
+        </div>
+
+        <div class="space-y-3 max-w-3xl">
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            FevaWorks
+          </h1>
+          <p class="text-lg sm:text-2xl font-semibold text-indigo-100 leading-snug">
+            數碼營銷與社交媒體營銷 × AI 世代實戰 Demo
+          </p>
+          <p class="text-sm sm:text-base text-blue-100/90 leading-relaxed max-w-2xl">
+            透過講座專屬實戰 Prompt，參加者只需一鍵複製並貼入 AI 工具，即可親手製作高質素營銷內容與互動 Web App，全面掌握 AI 與 Marketing 融合的實戰技巧。
+          </p>
+        </div>
+
+        <!-- Event Metadata Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+          <div class="flex items-center gap-3 rounded-2xl bg-white/12 backdrop-blur-sm border border-white/15 px-4 py-3">
+            <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <i data-lucide="calendar-days" class="w-5 h-5 text-white"></i>
+            </div>
+            <div>
+              <div class="text-xs text-indigo-100/80 font-medium">講座日期</div>
+              <div class="text-sm sm:text-base font-bold">2026年12月30日</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 rounded-2xl bg-white/12 backdrop-blur-sm border border-white/15 px-4 py-3">
+            <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <i data-lucide="map-pin" class="w-5 h-5 text-white"></i>
+            </div>
+            <div>
+              <div class="text-xs text-indigo-100/80 font-medium">講座地點</div>
+              <div class="text-sm sm:text-base font-bold">香港生產力促進局</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 rounded-2xl bg-white/12 backdrop-blur-sm border border-white/15 px-4 py-3">
+            <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <i data-lucide="building-2" class="w-5 h-5 text-white"></i>
+            </div>
+            <div>
+              <div class="text-xs text-indigo-100/80 font-medium">主辦機構</div>
+              <div class="text-sm sm:text-base font-bold">FevaWorks</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Course Intro & Quick Steps -->
+    <section id="intro" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Intro Card -->
+      <div class="lg:col-span-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-sm flex flex-col justify-between space-y-4">
+        <div class="space-y-3">
+          <div class="inline-flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-bold text-sm">
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+            <span>講座引言</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+            將 AI 融入數碼營銷與社交媒體實戰
+          </h2>
+          <p class="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            本講座專為想深入掌握數碼營銷（Digital Marketing）與社交媒體營銷（Social Media Marketing）的參加者而設。在當今 AI 世代，營銷人員除了需要扎實的推廣策略，更要懂得運用 AI 提升內容創作與執行效率。
+          </p>
+          <p class="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            本網頁收錄講座上所有實戰 Demo 指令（Prompt）。參加者可隨時按下「一鍵複製」，直接貼入 AI 對話框內執行，一步步體驗如何由基本資料出發，製作社交媒體短片、文案以至實用的 Web App。
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 pt-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">
+            <i data-lucide="megaphone" class="w-3.5 h-3.5"></i>
+            數碼營銷策略
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300">
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+            社交媒體內容製作
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300">
+            <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+            AI × Marketing 融合應用
+          </span>
+        </div>
+      </div>
+
+      <!-- How to Use Card -->
+      <div class="lg:col-span-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-sm space-y-4">
+        <div class="inline-flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-bold text-sm">
+          <i data-lucide="compass" class="w-4 h-4"></i>
+          <span>講座操作步驟</span>
+        </div>
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+          三步開始實戰演練
+        </h3>
+        <ol class="space-y-3.5">
+          <li class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-sm font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <div>
+              <div class="font-semibold text-slate-900 dark:text-white text-sm sm:text-base">閱讀 Demo 目標與重點</div>
+              <p class="text-sm text-slate-500 dark:text-slate-400">了解每個 Demo 所要製作的營銷成品與規格要求。</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-sm font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <div>
+              <div class="font-semibold text-slate-900 dark:text-white text-sm sm:text-base">按下「複製 Prompt」</div>
+              <p class="text-sm text-slate-500 dark:text-slate-400">無須手動修改格式，一鍵複製完整結構化指令。</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-sm font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <div>
+              <div class="font-semibold text-slate-900 dark:text-white text-sm sm:text-base">貼入 AI 並按指示互動</div>
+              <p class="text-sm text-slate-500 dark:text-slate-400">按 AI 回覆提供參考資料及審批計劃書，生成專業成果。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Demo 1 Section -->
+    <section id="demo-1" class="scroll-mt-24 space-y-6">
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <!-- Demo Header -->
+        <div class="p-6 sm:p-8 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-r from-indigo-50/70 via-white to-sky-50/60 dark:from-indigo-950/40 dark:via-slate-900 dark:to-slate-900">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-600 text-white shadow-sm">
+              <i data-lucide="clapperboard" class="w-3.5 h-3.5"></i>
+              Demo 1
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">
+              <i data-lucide="smartphone" class="w-4 h-4 text-indigo-500"></i>
+              Instagram Reels / Facebook 短片實戰
+            </span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            AI 9:16 社交媒體短片（Reels）全流程製作
+          </h2>
+          <p class="mt-2.5 text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
+            將基本參考資料交給 AI，透過「先收集資料 → 先審批短片計劃書 → 再按香港 Reels 規格製作」的三步流程，快速打造適合發佈於 Instagram 或 Facebook 的專業 Motion Graphic 短片。
+          </p>
+
+          <!-- 3-Stage Process Pills -->
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="rounded-xl bg-white dark:bg-slate-800/70 border border-slate-200/90 dark:border-slate-700/80 p-3.5 flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 flex items-center justify-center shrink-0 font-bold text-sm">
+                01
+              </div>
+              <div>
+                <div class="text-sm font-bold text-slate-900 dark:text-white">索取資料</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">參考短片／連結／文章三選一，另可選填品牌資料</div>
+              </div>
+            </div>
+            <div class="rounded-xl bg-white dark:bg-slate-800/70 border border-slate-200/90 dark:border-slate-700/80 p-3.5 flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 flex items-center justify-center shrink-0 font-bold text-sm">
+                02
+              </div>
+              <div>
+                <div class="text-sm font-bold text-slate-900 dark:text-white">先審後製</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">整理內容編成 9:16 短片計劃書，待確認後才製作</div>
+              </div>
+            </div>
+            <div class="rounded-xl bg-white dark:bg-slate-800/70 border border-slate-200/90 dark:border-slate-700/80 p-3.5 flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0 font-bold text-sm">
+                03
+              </div>
+              <div>
+                <div class="text-sm font-bold text-slate-900 dark:text-white">製作 9:16 短片</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">60 秒內、Motion Graphic、廣東話旁白及安全區排版</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Demo Body: Prompt Box + Visual Safe-Zone Guide -->
+        <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+          <!-- Left: Prompt Area -->
+          <div class="lg:col-span-8 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <i data-lucide="terminal" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                  Demo 1 完整 Prompt
+                </h3>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button
+                  id="fontSizeToggle"
+                  type="button"
+                  class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                >
+                  <i data-lucide="type" class="w-4 h-4"></i>
+                  <span id="fontSizeLabel">放大字體</span>
+                </button>
+                <button
+                  id="copyDemo1Btn"
+                  type="button"
+                  data-copy-target="demo1PromptText"
+                  class="copy-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-sm font-bold shadow-sm transition-all cursor-pointer"
+                >
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                  <span class="copy-label">複製 Prompt</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Prompt Content Container -->
+            <div class="relative rounded-2xl bg-slate-900 dark:bg-slate-950 border border-slate-800 p-5 sm:p-6 shadow-inner">
+              <pre id="demo1PromptText" class="prompt-pre text-slate-100 text-sm sm:text-base leading-relaxed">請按以下流程與要求，協助我將參考資料製作成 9:16 短片：
+
+【第一步：索取資料】
+在收到這個指令後，請先向我索取參考資料，以下三個條件只需提供其中一項即可：
+1. 上載一條短片作參考
+2. 提供一條短片連結作參考
+3. 提供一篇文章作參考
+
+同時，請詢問我有沒有品牌資料，或有沒有其他需要額外輸入的資料；如果沒有，即可不理會。
+
+【第二步：編寫 9:16 短片計劃書（先審後製）】
+請將所有參考資料整理內容後，編成一份 9:16 短片計劃書，先交給我審批。待我審批確認後，才開始製作影片。
+
+【第三步：製作 9:16 短片（待計劃書審批後執行）】
+1. 規格與語言：9:16 比例，時長約 60 秒以內，整條 Reels 影片以繁體中文（香港）作為主要語言。
+2. 視覺風格：以 Motion Graphic 為主，整體設計須時尚且專業。
+3. 旁白、字幕與音樂：加入少量廣東話旁白、繁體中文書面語字幕，並配上 upbeat 背景音樂。
+4. 開場與章節結構：
+  - 第一版須有 2 至 3 秒吸睛的主標題。
+  - 如內容分為若干 Section，每個 Section 開頭須有 1 至 2 秒的 Section 標題，讓觀眾容易追蹤。
+5. 版面安全區：畫面最上方 1/6 及最下方 1/6 的位置不可放置主要文字，但圖片與 Motion Graphic 可以放於該範圍。
+6. 呈現節奏：內容呈現必須層次分明，切勿一版過顯示所有資料，必須有先後次序地展示。</pre>
+            </div>
+
+            <!-- Spec Chips -->
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">9:16 直向比例</span>
+              <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">60 秒以內</span>
+              <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">繁體中文（香港）</span>
+              <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Motion Graphic</span>
+              <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">廣東話旁白 + 書面語字幕</span>
+              <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Upbeat 背景音樂</span>
+            </div>
+          </div>
+
+          <!-- Right: Interactive 9:16 Safe-Zone Visual Reference -->
+          <div class="lg:col-span-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                <i data-lucide="layout-template" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
+                <span>9:16 版面安全區示意</span>
+              </div>
+              <button
+                id="toggleSafeZoneBtn"
+                type="button"
+                class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+              >
+                隱藏格線
+              </button>
+            </div>
+
+            <!-- 9:16 Phone Mockup -->
+            <div class="mx-auto w-44 sm:w-48 aspect-[9/16] rounded-2xl overflow-hidden border-4 border-slate-800 dark:border-slate-600 bg-gradient-to-b from-indigo-950 via-slate-900 to-blue-950 relative shadow-md flex flex-col">
+              <!-- Top 1/6 Safe Zone -->
+              <div id="safeZoneTop" class="h-[16.666%] safe-zone-stripe border-b border-dashed border-rose-400/90 flex items-center justify-center px-2 text-center transition-opacity duration-200">
+                <span class="text-[10px] font-bold text-rose-200 bg-rose-950/80 px-1.5 py-0.5 rounded">
+                  上方 1/6 避開主文字
+                </span>
+              </div>
+
+              <!-- Middle 4/6 Main Content Area -->
+              <div class="flex-1 flex flex-col items-center justify-center p-3 text-center gap-2 relative">
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-sky-300">2–3 秒主標題</span>
+                <div class="text-xs font-extrabold text-white leading-snug bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-2.5 py-2">
+                  主要文字與核心資訊<br />安全顯示區（4/6）
+                </div>
+                <span class="text-[10px] text-indigo-200/90">分層次依序呈現</span>
+              </div>
+
+              <!-- Bottom 1/6 Safe Zone -->
+              <div id="safeZoneBottom" class="h-[16.666%] safe-zone-stripe border-t border-dashed border-rose-400/90 flex items-center justify-center px-2 text-center transition-opacity duration-200">
+                <span class="text-[10px] font-bold text-rose-200 bg-rose-950/80 px-1.5 py-0.5 rounded">
+                  下方 1/6 避開主文字
+                </span>
+              </div>
+            </div>
+
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+              上方與下方各 1/6 預留給 IG／FB 介面按鈕與簡介文字，可放置圖片或 Motion Graphic 背景，但切勿放置主要標題文字。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Demos Notice -->
+    <section class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/50 p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="flex items-start gap-3.5">
+        <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+          <i data-lucide="layers" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+            更多講座實戰 Demo 陸續更新
+          </h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
+            後續 Demo Prompt 將按講座進度加載至此頁面，方便參加者即場複製與會後重溫。
+          </p>
+        </div>
+      </div>
+      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
+        <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+        目前收錄：Demo 1
+      </span>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500 dark:text-slate-400">
+      <div class="font-semibold text-slate-700 dark:text-slate-300">
+        FevaWorks · Digital Marketing 講座
+      </div>
+      <div>
+        2026年12月30日 · 香港生產力促進局 · 主辦機構：FevaWorks
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold shadow-lg flex items-center gap-2"
+  >
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+    <span id="toastMessage">已複製 Prompt 到剪貼簿！</span>
+  </div>
+
+  <script>
+    (function () {
+      // Initialize Lucide icons
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      // Theme Management (Light mode default)
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIconSun = document.getElementById('themeIconSun');
+      const themeIconMoon = document.getElementById('themeIconMoon');
+      const themeLabel = document.getElementById('themeLabel');
+
+      function applyTheme(isDark) {
+        if (isDark) {
+          htmlEl.classList.add('dark');
+          themeIconSun.classList.remove('hidden');
+          themeIconMoon.classList.add('hidden');
+          themeLabel.textContent = '淺色';
+        } else {
+          htmlEl.classList.remove('dark');
+          themeIconSun.classList.add('hidden');
+          themeIconMoon.classList.remove('hidden');
+          themeLabel.textContent = '深色';
+        }
+      }
+
+      let savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem('feevaworks_hkpc_theme');
+      } catch (e) {
+        savedTheme = null;
+      }
+      applyTheme(savedTheme === 'dark');
+
+      themeToggle.addEventListener('click', function () {
+        const nextDark = !htmlEl.classList.contains('dark');
+        applyTheme(nextDark);
+        try {
+          localStorage.setItem('feevaworks_hkpc_theme', nextDark ? 'dark' : 'light');
+        } catch (e) {
+          // Ignore storage errors in sandboxed frames
+        }
+      });
+
+      // Toast helper
+      const toastEl = document.getElementById('toast');
+      const toastMsgEl = document.getElementById('toastMessage');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastMsgEl.textContent = message;
+        toastEl.classList.remove('opacity-0', 'translate-y-2');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.add('opacity-0', 'translate-y-2');
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+        }, 2400);
+      }
+
+      // Clipboard Copy with fallback
+      function copyText(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          return navigator.clipboard.writeText(text).catch(function () {
+            return fallbackCopy(text);
+          });
+        }
+        return Promise.resolve(fallbackCopy(text));
+      }
+
+      function fallbackCopy(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(textarea);
+        return ok;
+      }
+
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const targetId = btn.getAttribute('data-copy-target');
+          const targetEl = document.getElementById(targetId);
+          if (!targetEl) return;
+
+          const text = targetEl.textContent;
+          copyText(text).then(function () {
+            const labelEl = btn.querySelector('.copy-label');
+            const originalText = labelEl ? labelEl.textContent : '複製 Prompt';
+            if (labelEl) labelEl.textContent = '已複製 ✓';
+            btn.classList.remove('bg-indigo-600', 'hover:bg-indigo-700');
+            btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+            showToast('已複製 Demo 1 Prompt，可直接貼入 AI 使用！');
+
+            setTimeout(function () {
+              if (labelEl) labelEl.textContent = originalText;
+              btn.classList.add('bg-indigo-600', 'hover:bg-indigo-700');
+              btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+            }, 2200);
+          });
+        });
+      });
+
+      // Prompt Font Size Toggle (Normal vs Large Presentation Mode)
+      const fontSizeToggle = document.getElementById('fontSizeToggle');
+      const fontSizeLabel = document.getElementById('fontSizeLabel');
+      const demo1PromptText = document.getElementById('demo1PromptText');
+      let isLargeFont = false;
+
+      fontSizeToggle.addEventListener('click', function () {
+        isLargeFont = !isLargeFont;
+        if (isLargeFont) {
+          demo1PromptText.classList.remove('text-sm', 'sm:text-base');
+          demo1PromptText.classList.add('text-base', 'sm:text-lg', 'leading-loose');
+          fontSizeLabel.textContent = '標準字體';
+        } else {
+          demo1PromptText.classList.add('text-sm', 'sm:text-base');
+          demo1PromptText.classList.remove('text-base', 'sm:text-lg', 'leading-loose');
+          fontSizeLabel.textContent = '放大字體';
+        }
+      });
+
+      // 9:16 Safe Zone Toggle
+      const toggleSafeZoneBtn = document.getElementById('toggleSafeZoneBtn');
+      const safeZoneTop = document.getElementById('safeZoneTop');
+      const safeZoneBottom = document.getElementById('safeZoneBottom');
+      let safeZonesVisible = true;
+
+      toggleSafeZoneBtn.addEventListener('click', function () {
+        safeZonesVisible = !safeZonesVisible;
+        if (safeZonesVisible) {
+          safeZoneTop.classList.remove('opacity-0');
+          safeZoneBottom.classList.remove('opacity-0');
+          toggleSafeZoneBtn.textContent = '隱藏格線';
+        } else {
+          safeZoneTop.classList.add('opacity-0');
+          safeZoneBottom.classList.add('opacity-0');
+          toggleSafeZoneBtn.textContent = '顯示格線';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
